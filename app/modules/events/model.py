@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 
 from beanie import Document
 from pymongo import ASCENDING, DESCENDING
@@ -19,7 +19,7 @@ class Event(Document):
     user_id: Optional[str] = None
     session_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     request_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    metadata: dict = Field(default_factory=dict)
+    metadata: dict[str, Any] = Field(default_factory=dict)
 
     class Settings:
         name = "events"

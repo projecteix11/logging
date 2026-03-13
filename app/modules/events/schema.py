@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 from uuid import uuid4
 
 from pydantic import BaseModel, Field
@@ -17,7 +17,7 @@ class EventCreate(BaseModel):
     user_id: Optional[str] = None
     session_id: str = Field(default_factory=lambda: str(uuid4()))
     request_id: str = Field(default_factory=lambda: str(uuid4()))
-    metadata: dict = Field(default_factory=dict)
+    metadata: dict[str, Any] = Field(default_factory=dict)
 
 
 class EventResponse(BaseModel):
@@ -34,7 +34,7 @@ class EventResponse(BaseModel):
     user_id: Optional[str] = None
     session_id: str
     request_id: str
-    metadata: dict
+    metadata: dict[str, Any]
 
     model_config = {"from_attributes": True}
 

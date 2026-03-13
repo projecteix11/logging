@@ -8,6 +8,8 @@ from app.core.auth import init_jwks
 from app.core.database import init_db
 from app.core.middleware import LoggingMiddleware
 from app.modules.events.router import router as events_router
+from fastapi.middleware.cors import CORSMiddleware
+
 
 
 @asynccontextmanager
@@ -28,7 +30,13 @@ def create_app() -> FastAPI:
         redoc_url="/redoc" if settings.ENV == "local" else None,
         openapi_url="/openapi.json" if settings.ENV == "local" else None,
     )
-
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.CORS_ORIGINS,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     app.add_middleware(LoggingMiddleware)
     app.include_router(events_router)
 
