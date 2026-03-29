@@ -4,16 +4,20 @@ from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
+from app.modules.events.model import EventType, EventLevel, EventSource
+
 
 class EventCreate(BaseModel):
     """Input DTO — what the caller sends over the wire."""
-    type: Literal["api_error", "user_action", "system_event"]
-    level: Literal["info", "warning", "error"]
+    type: EventType
+    level: EventLevel
+    source: EventSource = "logging"
     module: str
     action: str
     http_method: Optional[str] = None
     path: Optional[str] = None
     status_code: Optional[int] = None
+    duration_ms: Optional[float] = None
     user_id: Optional[str] = None
     session_id: str = Field(default_factory=lambda: str(uuid4()))
     request_id: str = Field(default_factory=lambda: str(uuid4()))
@@ -26,11 +30,13 @@ class EventResponse(BaseModel):
     timestamp: datetime
     type: str
     level: str
+    source: str
     module: str
     action: str
     http_method: Optional[str] = None
     path: Optional[str] = None
     status_code: Optional[int] = None
+    duration_ms: Optional[float] = None
     user_id: Optional[str] = None
     session_id: str
     request_id: str
@@ -41,8 +47,9 @@ class EventResponse(BaseModel):
 
 class EventFilter(BaseModel):
     """Query parameter DTO — validated filter bag."""
-    type: Optional[Literal["api_error", "user_action", "system_event"]] = None
-    level: Optional[Literal["info", "warning", "error"]] = None
+    type: Optional[EventType] = None
+    level: Optional[EventLevel] = None
+    source: Optional[EventSource] = None
     module: Optional[str] = None
     http_method: Optional[str] = None
     limit: int = Field(default=50, ge=1, le=500)

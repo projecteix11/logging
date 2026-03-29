@@ -24,6 +24,7 @@ class LoggingMiddleware(BaseHTTPMiddleware):
                 path=request.url.path,
                 method=request.method,
                 status_code=response.status_code,
+                source="logging",
                 metadata={"duration_ms": round(duration_ms, 2)},
             )
             asyncio.create_task(EventService.create_event(event_data))

@@ -10,6 +10,10 @@ class Settings(BaseSettings):
     MONGODB_DB: str = "logging_db"
     SUPABASE_URL: str  # e.g. https://xyzxyz.supabase.co
     CORS_ORIGINS: List[str] = ["http://localhost", "http://localhost:5173"]
+    INGEST_API_KEY: str = ""
+    RETENTION_DAYS_INFO: int = 30
+    RETENTION_DAYS_WARNING: int = 90
+    RETENTION_DAYS_ERROR: int = 365
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
