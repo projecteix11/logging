@@ -8,6 +8,7 @@ from app.core.auth import init_jwks
 from app.core.database import init_db
 from app.core.middleware import LoggingMiddleware
 from app.modules.events.router import router as events_router
+from app.modules.metrics.router import router as metrics_router
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -39,6 +40,7 @@ def create_app() -> FastAPI:
     )
     app.add_middleware(LoggingMiddleware)
     app.include_router(events_router)
+    app.include_router(metrics_router)
 
     return app
 
